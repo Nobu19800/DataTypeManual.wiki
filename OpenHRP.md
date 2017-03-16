@@ -50,7 +50,7 @@ double[4]として定義。
   
 |名前|型|説明|単位|
 |---|---|---|---|
-|fs|sequence<[OpenHRP:AutoBalancerService:::Footstep](#footstep)>|||
+|fs|sequence< [OpenHRP:AutoBalancerService:::Footstep](#footstep) >|||
 
 
 ### StepParam
@@ -68,7 +68,7 @@ double[4]として定義。
 
 |名前|型|説明|単位|
 |---|---|---|---|
-|sps|sequence<[OpenHRP::AutoBalancerService::StepParam](#stepparam)>|||
+|sps|sequence< [OpenHRP::AutoBalancerService::StepParam](#stepparam) >|||
 
 ### SupportLegState
 以下の値を列挙。 
@@ -168,7 +168,7 @@ string型の配列として定義。
 |default_double_support_static_ratio|double|||
 |default_double_support_static_ratio_before|double|||
 |default_double_support_ratio_swing_after|double|||
-|stride_parameter|sequence<double, 4>|足先の可動範囲(x(前方),y,theta,x(後方))|m,m,deg,m|
+|stride_parameter|sequence< double, 4 >|足先の可動範囲(x(前方),y,theta,x(後方))|m,m,deg,m|
 |default_orbit_type|[OpenHRP::AutoBalancerService::OrbitType](#orbittype)|遊脚軌道の種類||
 |swing_trajectory_delay_time_offset|double| |s|
 |swing_trajectory_final_distance_weight|double| ||
@@ -186,12 +186,12 @@ string型の配列として定義。
 |heel_angle|double| |deg|
 |toe_check_thre|double| |m|
 |heel_check_thre|double| |m|
-|toe_heel_phase_ratio|sequence<double>|||
+|toe_heel_phase_ratio|sequence< double >|||
 |use_toe_joint|boolean|||
 |use_toe_heel_transition|boolean|||
 |use_toe_heel_auto_set|boolean|||
-|zmp_weight_map|sequence<double, 4>|||
-|leg_default_translate_pos|sequence<[OpenHRP::AutoBalancerService::DblArray3](#dblarray3)>| |m|
+|zmp_weight_map|sequence< double, 4 >|||
+|leg_default_translate_pos|sequence< [OpenHRP::AutoBalancerService::DblArray3](#dblarray3) >| |m|
 |optional_go_pos_finalize_footstep_num|long|||
 |overwritable_footstep_index_offset|long|||
 |overwritable_stride_limitation|[OpenHRP::AutoBalancerService::DblArray4](#dblarray4)| |m|
@@ -204,7 +204,7 @@ string型の配列として定義。
 
 |名前|型|説明|単位|
 |---|---|---|---|
-|ik_optional_weight_vector|sequence<double>|||
+|ik_optional_weight_vector|sequence< double >|||
 |sr_gain|double|||
 |avoid_gain|double|||
 |reference_gain|double|||
@@ -216,7 +216,7 @@ string型の配列として定義。
 
 |名前|型|説明|単位|
 |---|---|---|---|
-|default_zmp_offsets|sequence<[OpenHRP::AutoBalancerService::DblArray3](#dblarray3)>| |m|
+|default_zmp_offsets|sequence< [OpenHRP::AutoBalancerService::DblArray3](#dblarray3) >| |m|
 |move_base_gain|double|||
 |controller_mode|[OpenHRP::AutoBalancerService::ControllerMode](#controllermode)|||
 |use_force_mode|[OpenHRP::AutoBalancerService::UseForceMode](#useforcemode)|||
@@ -233,9 +233,9 @@ string型の配列として定義。
 |pos_ik_thre|double| |m|
 |rot_ik_thre|double| |rad|
 |is_hand_fix_mode|boolean|||
-|end_effector_list|sequence<[OpenHRP::AutoBalancerService::Footstep](#footstep)>|||
+|end_effector_list|sequence< [OpenHRP::AutoBalancerService::Footstep](#footstep) >|||
 |default_gait_type|[OpenHRP::AutoBalancerService::GaitType](#gaitType)|デフォルトの歩容の種類||
-|ik_limb_parameters|sequence<[OpenHRP::AutoBalancerService::IKLimbParameters](#iklimbparameters)>|手足の逆運動学パラメータ||
+|ik_limb_parameters|sequence< [OpenHRP::AutoBalancerService::IKLimbParameters](#iklimbparameters) >|手足の逆運動学パラメータ||
 
 
 
@@ -249,9 +249,9 @@ string型の配列として定義。
 |safe_posture|boolean|　||
 |recover_time|double|　|m|
 |loop_for_check|short|　||
-|angle|sequence<double>|　|rad|
-|collide|sequence<boolean>|　||
-|lines|sequence<[OpenHRP::CollisionDetectorService::Line](#line)>|　|m|
+|angle|sequence< double >|　|rad|
+|collide|sequence< boolean >|　||
+|lines|sequence< [OpenHRP::CollisionDetectorService::Line](#line) >|　|m|
 
 ### Line
 [OpenHRP::CollisionDetectorService::DblSequence3](#dblsequence3)型の配列として定義。 
@@ -296,7 +296,7 @@ long型の2次元配列を格納するデータ型。
 |名前|型|説明|単位|
 |---|---|---|---|
 |tm|[RTC::Time](基本データ型#time)|タイムスタンプ||
-|data|sequence<sequence<long> >|データ||
+|data|sequence< sequence< long > >|データ||
 
 ## TimedQuaternion
 クォータニオンを格納するデータ型。  
@@ -360,7 +360,7 @@ long型の2次元配列を格納するデータ型。
 |---|---|---|---|
 |name|string|||
 |basePose|[RTC::Pose3D](拡張データ型#pose3d)|||
-|q|sequence<double>|||
+|q|sequence< double >|||
 
 ### RobotStateSeq
 [OpenHRP::RobotState](#robotstate)型の配列として定義。 
