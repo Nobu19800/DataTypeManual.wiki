@@ -375,55 +375,361 @@ long型の2次元配列を格納するデータ型。
 
 
 ### impedanceParam
-### DblSequence3
-### DblArray3
+インピーダンス制御のパラメータ。  
+
+|名前|型|説明|単位|
+|---|---|---|---|
+|M_p|double|質量|N/(m/s^2)|
+|D_p|double|粘性(並進)|N/(m/s)|
+|K_p|double|剛性(並進)|[N/m]|
+|M_r|double|慣性モーメント|Nm/(rad/s^2)|
+|D_r|double|粘性(回転)|N/(rad/s)|
+|K_r|double|剛性(回転)|N/rad|
+|force_gain|[OpenHRP::ImpedanceControllerService::DblSequence3](#dblsequence3)|||
+|moment_gain|[OpenHRP::ImpedanceControllerService::DblSequence3](#dblsequence3)|||
+|sr_gain|double|||
+|avoid_gain|double|||
+|reference_gain|double|||
+|manipulability_limit|double|||
+|controller_mode|[OpenHRP::ImpedanceControllerService::ControllerMode](#controllermode)|||
+|ik_optional_weight_vector|[OpenHRP::ImpedanceControllerService::DblSequence](#dblsequence)|||
+|use_sh_base_pos_rpy|boolean|||
+
+
 ### DblSequence
-### StrSequence
+double型の配列として定義。
+
 ### Dbl3Sequence
-### ControllerMode
+double型の2次元配列として定義。
 
 ### objectTurnaroundDetectorParam
+  
+
+|名前|型|説明|単位|
+|---|---|---|---|
+|wrench_cutoff_freq|double| |Hz|
+|dwrench_cutoff_freq|double| |Hz|
+|detect_ratio_thre|double| ||
+|kf_algorithm|double| ||
+|acc_offset|double| |s|
+|sensorRPY_offset|double| |s|
+
+
 ### DetectorMode
+以下の値を列挙。  
+  
+
+|名前|説明|
+|---|---|
+|MODE_DETECTOR_IDLE||
+|MODE_STARTED||
+|MODE_DETECTED||
+|MODE_MAX_TIME||
+
 ### DetectorTotalWrench
+以下の値を列挙。  
+  
+
+|名前|説明|
+|---|---|
+|TOTAL_FORCE||
+|TOTAL_MOMENT||
 
 
 ### KFAlgorithm
+以下の値を列挙。  
+  
+
+|名前|説明|
+|---|---|
+|RPYKalmanFilter||
+|QuaternionExtendedKalmanFilter||
+
 ### KalmanFilterParam
-### DblArray3
+  
+
+|名前|型|説明|単位|
+|---|---|---|---|
+|Q_angle|double| ||
+|Q_rate|double| ||
+|R_angle|double| ||
+|kf_algorithm|double| ||
+|acc_offset|double| ||
+|sensorRPY_offset|double| ||
+
+
+
+
 
 
 ### AABB
+軸並行境界ボックスを表現。
+  
+|名前|型|説明|単位|
+|---|---|---|---|
+|pos|[RTC::Point3D](拡張データ型#point3d)|x,y,zのいずれかが最小の頂点座標||
+|size|[RTC::Size3D](拡張データ型#size3d)|x,y,zの長さ||
+
+
 ### OGMap3D
+  
+|名前|型|説明|単位|
+|---|---|---|---|
+|resolution|double|||
+|pos|[RTC::Point3D](拡張データ型#point3d)|||
+|nx|double|||
+|ny|double|||
+|nz|double|||
+|cells|[RTC::OGMapCells](拡張データ型#ogmapcells)|||
 
 
 ### ReferenceForceUpdaterParam
-### DblSequence3
+  
+|名前|型|説明|単位|
+|---|---|---|---|
+|motion_dir|[OpenHRP::ReferenceForceUpdaterService::DblSequence3](#dblsequence3)|||
+|frame|string||Hz|
+|update_freq|double|||
+|update_time_ratio|double|||
+|p_gain|double|||
+|d_gain|double|||
+|i_gain|double|||
+
+
+
 
 
 ### forcemomentOffsetParam
-### DblSequence3
+  
+|名前|型|説明|単位|
+|---|---|---|---|
+|force_offset|[OpenHRP::ReferenceForceUpdaterService::DblSequence3](#dblsequence3)| |N|
+|moment_offset|[OpenHRP::ReferenceForceUpdaterService::DblSequence3](#dblsequence3)| |Nm|
+|link_offset_centroid|[OpenHRP::ReferenceForceUpdaterService::DblSequence3](#dblsequence3)| |m|
+|link_offset_mass|double| |kg|
+
 
 ### RobotState
+ロボットの状態を表現。  
+
+|名前|型|説明|単位|
+|---|---|---|---|
+|angle|[OpenHRP::RobotHardwareService::DblSequence](#dblsequence)|ジョイントの現在の角度|rad|
+|command|[OpenHRP::RobotHardwareService::DblSequence](#dblsequence)| |rad|
+|torque|[OpenHRP::RobotHardwareService::DblSequence](#dblsequence)|ジョイントのトルク|Nm|
+|link_offset_centroid|[OpenHRP::ReferenceForceUpdaterService::LongSequenceSequence](#longsequencesequence)| |m|
+|force|[OpenHRP::RobotHardwareService::DblSequence6](#dblsequence6)|力、トルク|N and Nm|
+|rateGyro|[OpenHRP::RobotHardwareService::DblSequence3](#dblsequence3)|角速度|rad/s|
+|accel|[OpenHRP::RobotHardwareService::DblSequence3](#dblsequence3)|加速度|m/s^2|
+|voltage|double|電圧値|V|
+|current|double|電流値|A|
+
+
+### DblSequence6
+double型の配列として定義。 
+
+
+### LongSequenceSequence
+[OpenHRP::RobotHardwareService::LongSequence](#longsequence)型の配列として定義。 
+
+### LongSequence
+long型の配列として定義。 
+
 ### BatteryState
+電源の状態を表現。  
+
+|名前|型|説明|単位|
+|---|---|---|---|
+|voltage|double|電圧値|V|
+|current|double|電流値|A|
+|soc|double|充電率|%|
+
 ### RobotState2
+  
+|名前|型|説明|単位|
+|---|---|---|---|
+|angle|[OpenHRP::RobotHardwareService::DblSequence](#dblsequence)|ジョイントの現在の角度|rad|
+|command|[OpenHRP::RobotHardwareService::DblSequence](#dblsequence)| |rad|
+|torque|[OpenHRP::RobotHardwareService::DblSequence](#dblsequence)|ジョイントのトルク|Nm|
+|servoState|[OpenHRP::ReferenceForceUpdaterService::LongSequenceSequence](拡張データ型#longsequencesequence)|0番目:モーターキャリブレーションの状態(1で完了)  1番目:サーボの状態(1でオン)  2番目:電源の状態(1で供給されている)  3-18番目:サーボアラーム(iob.h)  19-23番目:未使用  24-31番目：|m|
+|force|[OpenHRP::RobotHardwareService::DblSequence6](#dblsequence6)|力、トルク|N and Nm|
+|rateGyro|[OpenHRP::RobotHardwareService::DblSequence3](#dblsequence3)|角速度|rad/s|
+|accel|[OpenHRP::RobotHardwareService::DblSequence3](#dblsequence3)|加速度|m/s^2|
+|batteries|[OpenHRP::ReferenceForceUpdaterService::BatteryState](型#batterystate)| ||
+|voltage|double|電圧値|V|
+|current|double|電流値|A|
 
 
 ### interpolationMode
-### playPattern
+以下の値を列挙。  
+
+|名前|説明|
+|---|---|
+|LINEAR||
+|HOFFARBIB||
+
+
+
 
 
 ### STAlgorithm
-### ControllerMode
-### EmergencyCheckMode
-### TwoDimensionVertex
-### SupportPolygonVertices
-### IKLimbParameters
-### stParam
+以下の値を列挙。  
 
+|名前|説明|
+|---|---|
+|TPCC||
+|EEFM||
+|EEFMQP||
+|EEFMQPCOP||
+|EEFMQPCOP2||
+
+### ControllerMode
+以下の値を列挙。  
+
+|名前|説明|
+|---|---|
+|MODE_IDLE||
+|MODE_AIR||
+|MODE_ST||
+|MODE_SYNC_TO_IDLE||
+|MODE_SYNC_TO_AIR||
+
+### EmergencyCheckMode
+以下の値を列挙。  
+
+|名前|説明|
+|---|---|
+|NO_CHECK||
+|COP||
+|CP||
+|TILT||
+
+
+### TwoDimensionVertex
+  
+
+|名前|型|説明|単位|
+|---|---|---|---|
+|position|[OpenHRP::ReferenceForceUpdaterService::DblArray2](#dblarray2)| |m|
+
+### DblArray2
+double型の配列として定義。 
+
+
+### SupportPolygonVertices
+  
+
+|名前|型|説明|単位|
+|---|---|---|---|
+|position|sequence< [OpenHRP::ReferenceForceUpdaterService::TwoDimensionVertex](#twodimensionvertex) >|||
+
+
+
+### IKLimbParameters
+  
+|名前|型|説明|単位|
+|---|---|---|---|
+|ik_optional_weight_vector|sequence< double >|||
+|sr_gain|double|||
+|avoid_gain|double|||
+|reference_gain|double|||
+|manipulability_limit|double|||
+
+### stParam
+  
+|名前|型|説明|単位|
+|---|---|---|---|
+|k_tpcc_p|[OpenHRP::StabilizerService::DblArray2](#dblarray2)| ||
+|k_tpcc_x|[OpenHRP::StabilizerService::DblArray2](#dblarray2)| ||
+|k_brot_p|[OpenHRP::StabilizerService::DblArray2](#dblarray2)| ||
+|k_brot_tc|[OpenHRP::StabilizerService::DblArray2](#dblarray2)| ||
+|eefm_k1|[OpenHRP::StabilizerService::DblArray2](#dblarray2)| ||
+|eefm_k2|[OpenHRP::StabilizerService::DblArray2](#dblarray2)| ||
+|eefm_k3|[OpenHRP::StabilizerService::DblArray2](#dblarray2)| ||
+|eefm_zmp_delay_time_const|[OpenHRP::StabilizerService::DblArray2](#dblarray2)| ||
+|eefm_ref_zmp_aux|[OpenHRP::StabilizerService::DblArray2](#dblarray2)| ||
+|eefm_rot_damping_gain|sequence< sequence< double, 3 > >| ||
+|eefm_rot_time_const|sequence< sequence< double, 3 > >| ||
+|eefm_pos_damping_gain|sequence< sequence< double, 3 > >| ||
+|eefm_pos_time_const_support|sequence< sequence< double, 3 > >| ||
+|eefm_swing_rot_spring_gain|sequence< sequence< double, 3 > >| ||
+|eefm_ee_moment_limit|sequence< sequence< double, 3 > >| ||
+|eefm_pos_compensation_limit|sequence< double >| ||
+|eefm_rot_compensation_limit|sequence< double >| ||
+|eefm_pos_time_const_swing|double| ||
+|eefm_pos_transition_time|double| ||
+|eefm_pos_margin_time|double| ||
+|eefm_leg_inside_margin|double| ||
+|eefm_leg_outside_margin|double| ||
+|eefm_leg_front_margin|double| ||
+|eefm_leg_rear_margin|double| ||
+|eefm_body_attitude_control_gain|[OpenHRP::StabilizerService::DblArray2](#dblarray2)| ||
+|eefm_body_attitude_control_time_const|[OpenHRP::StabilizerService::DblArray2](#dblarray2)| ||
+|eefm_cogvel_cutoff_freq|double| ||
+|eefm_wrench_alpha_blending|double| ||
+|eefm_pos_margin_time|double| ||
+|eefm_alpha_cutoff_freq|double| ||
+|eefm_gravitational_acceleration|double| ||
+|eefm_ee_pos_error_p_gain|double| ||
+|eefm_ee_rot_error_p_gain|double| ||
+|eefm_ee_error_cutoff_freq|double| ||
+|eefm_ee_rot_error_p_gain|sequence< [OpenHRP::StabilizerService::SupportPolygonVertices](#supportpolygonvertices) >| ||
+|eefm_use_force_difference_control|boolean| ||
+|eefm_use_swing_damping|boolean| ||
+|eefm_swing_damping_force_thre|double| ||
+|eefm_swing_damping_moment_thre|double| ||
+|eefm_swing_rot_damping_gain|[OpenHRP::StabilizerService::DblArray3](#dblarray3)| ||
+|eefm_swing_pos_damping_gain|[OpenHRP::StabilizerService::DblArray3](#dblarray3)| ||
+|eefm_ee_forcemoment_distribution_weight|sequence< sequence< double, 6 > >| ||
+|st_algorithm|[OpenHRP::StabilizerService::STAlgorithm](#stalgorithm)| ||
+|controller_mode|[OpenHRP::StabilizerService::ControllerMode](#controllermode)| ||
+|transition_time|double| ||
+|is_ik_enable|[OpenHRP::StabilizerService::BoolSequence](#boolsequence)| ||
+|is_feedback_control_enable|[OpenHRP::StabilizerService::BoolSequence](#boolsequence)| ||
+|is_zmp_calc_enable|[OpenHRP::StabilizerService::BoolSequence](#boolsequence)| ||
+|cop_check_margin|double| ||
+|cp_check_margin|[OpenHRP::StabilizerService::DblArray4](#dblarray4)| ||
+|tilt_margin|[OpenHRP::StabilizerService::DblArray2](#dblarray2)| ||
+|ref_capture_point|[OpenHRP::StabilizerService::DblArray2](#dblarray2)| ||
+|act_capture_point|[OpenHRP::StabilizerService::DblArray2](#dblarray2)| ||
+|contact_decision_threshold|double| ||
+|foot_origin_offset|sequence< sequence< double, 3 > >| ||
+|emergency_check_mode|[OpenHRP::StabilizerService::EmergencyCheckMode](#emergencycheckmode)| ||
+|emergency_check_mode|sequence< [OpenHRP::AutoBalancerService::Footstep](#footstep) >| ||
+|is_estop_while_walking|boolean| ||
+|emergency_check_mode|sequence< [OpenHRP::StabilizerService::IKLimbParameters](#iklimbparameters) >| ||
+|use_limb_stretch_avoidance|boolean| ||
+|limb_stretch_avoidance_time_const|double| ||
+|limb_stretch_avoidance_vlimit|[OpenHRP::StabilizerService::DblArray2](#dblarray2)| ||
+|limb_length_margin|sequence< double >| ||
+
+### BoolSequence
+boolean型の配列として定義。 
 
 ### Command
+  
+
+|名前|型|説明|単位|
+|---|---|---|---|
+|jointRefs|[OpenHRP::StabilizerService::DblSequence](#dblsequence)| |rad|
+|baseTransform|[OpenHRP::StabilizerService::DblSequence](#dblsequence)| ||
+|zmp|[OpenHRP::StabilizerService::DblSequence](#dblsequence)| |m|
 
 ### tlParam
+  
+|名前|型|説明|単位|
+|---|---|---|---|
+|debug_print_freq|unsigned long| ||
+|alarmRatio|double| ||
+
 
 ### torqueControllerParam
-
+  
+|名前|型|説明|単位|
+|---|---|---|---|
+|tc|double| ||
+|ke|double| ||
+|kd|double| ||
+|ki|double| ||
+|alpha|double| ||
+|beta|double| ||
