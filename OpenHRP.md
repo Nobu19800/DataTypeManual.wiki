@@ -228,7 +228,7 @@ string型の配列として定義。
 |transition_time|double| |s|
 |zmp_transition_time|double| |s|
 |adjust_footstep_transition_time|double| |s|
-|leg_names|boolean|[OpenHRP::AutoBalancerService::StrSequence](#strsequence)||
+|leg_names|[OpenHRP::AutoBalancerService::StrSequence](#strsequence)|||
 |has_ik_failed|boolean|||
 |pos_ik_thre|double| |m|
 |rot_ik_thre|double| |rad|
